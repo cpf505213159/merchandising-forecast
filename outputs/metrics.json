@@ -1,0 +1,268 @@
+{
+  "source": "synthetic",
+  "data": {
+    "rows_raw": 131810,
+    "rows_clean": 125838,
+    "retention": 0.9546923602154617,
+    "missing_customer_share": 0.2405394237034918,
+    "sku_count": 800,
+    "date_range": [
+      "2010-12-01",
+      "2012-05-23"
+    ],
+    "weeks": 78,
+    "revenue": 9395714.71
+  },
+  "clean_audit": [
+    {
+      "step": "去重",
+      "rows_before": 131810,
+      "rows_after": 131417,
+      "rows_removed": 393,
+      "reason": "完全重复行"
+    },
+    {
+      "step": "剔除取消单",
+      "rows_before": 131417,
+      "rows_after": 126087,
+      "rows_removed": 5330,
+      "reason": "InvoiceNo 以 C 开头，金额为负"
+    },
+    {
+      "step": "剔除负数量/负单价",
+      "rows_before": 126087,
+      "rows_after": 125916,
+      "rows_removed": 171,
+      "reason": "退货、手工调整、赠品"
+    },
+    {
+      "step": "剔除极端价格",
+      "rows_before": 125916,
+      "rows_after": 125838,
+      "rows_removed": 78,
+      "reason": "> 5000 多为运费、补录、测试单"
+    }
+  ],
+  "segment": {
+    "sku_count": 800,
+    "top10pct_revenue_share": 0.7864342520038053,
+    "top20pct_revenue_share": 0.9020262312753857,
+    "bottom50pct_revenue_share": 0.009816805091136915,
+    "intermittent_sku_share": 0.60875,
+    "intermittent_revenue_share": 0.03782313969386156
+  },
+  "grid": [
+    {
+      "abc": "A",
+      "motion": "中频",
+      "sku_count": 6,
+      "revenue": 286412.16,
+      "avg_price": 16.65,
+      "revenue_share": 0.03048327549741024,
+      "sku_share": 0.0075
+    },
+    {
+      "abc": "A",
+      "motion": "高频",
+      "sku_count": 41,
+      "revenue": 6286470.77,
+      "avg_price": 8.78,
+      "revenue_share": 0.6690785069611803,
+      "sku_share": 0.05125
+    },
+    {
+      "abc": "B",
+      "motion": "低频",
+      "sku_count": 3,
+      "revenue": 39823.83,
+      "avg_price": 13.61,
+      "revenue_share": 0.004238509919592908,
+      "sku_share": 0.00375
+    },
+    {
+      "abc": "B",
+      "motion": "中频",
+      "sku_count": 40,
+      "revenue": 647179.07,
+      "avg_price": 7.23,
+      "revenue_share": 0.06888023848906326,
+      "sku_share": 0.05
+    },
+    {
+      "abc": "B",
+      "motion": "高频",
+      "sku_count": 67,
+      "revenue": 1187766.49,
+      "avg_price": 4.33,
+      "revenue_share": 0.1264157678963839,
+      "sku_share": 0.08375
+    },
+    {
+      "abc": "C",
+      "motion": "低频",
+      "sku_count": 349,
+      "revenue": 116325.74,
+      "avg_price": 4.54,
+      "revenue_share": 0.012380722871054479,
+      "sku_share": 0.43625
+    },
+    {
+      "abc": "C",
+      "motion": "中频",
+      "sku_count": 243,
+      "revenue": 553326.43,
+      "avg_price": 4.02,
+      "revenue_share": 0.05889136133636395,
+      "sku_share": 0.30375
+    },
+    {
+      "abc": "C",
+      "motion": "高频",
+      "sku_count": 51,
+      "revenue": 278410.22,
+      "avg_price": 2.57,
+      "revenue_share": 0.029631617028950844,
+      "sku_share": 0.06375
+    }
+  ],
+  "forecast": {
+    "skus_modelled": 772,
+    "weeks": 78,
+    "overall": [
+      {
+        "method": "TSB(α选优)",
+        "wape": 0.5006,
+        "mase": 0.7817,
+        "bias": 0.0559,
+        "mae": 11.4796
+      },
+      {
+        "method": "指数平滑(α选优)",
+        "wape": 0.5074,
+        "mase": 0.7924,
+        "bias": 0.0694,
+        "mae": 11.6357
+      },
+      {
+        "method": "移动平均(4周)",
+        "wape": 0.5115,
+        "mase": 0.7987,
+        "bias": 0.0437,
+        "mae": 11.7289
+      },
+      {
+        "method": "Croston-SBA(α选优)",
+        "wape": 0.5222,
+        "mase": 0.8155,
+        "bias": -0.0957,
+        "mae": 11.9759
+      }
+    ],
+    "best": "TSB(α选优)",
+    "best_wape": 0.5006033173138418,
+    "by_segment": [
+      {
+        "method": "TSB(α选优)",
+        "segment": "连续需求",
+        "skus": 313,
+        "wape": 0.4685,
+        "mase": 0.7733,
+        "bias": 0.0557
+      },
+      {
+        "method": "指数平滑(α选优)",
+        "segment": "连续需求",
+        "skus": 313,
+        "wape": 0.4757,
+        "mase": 0.7853,
+        "bias": 0.0691
+      },
+      {
+        "method": "移动平均(4周)",
+        "segment": "连续需求",
+        "skus": 313,
+        "wape": 0.4798,
+        "mase": 0.792,
+        "bias": 0.0445
+      },
+      {
+        "method": "Croston-SBA(α选优)",
+        "segment": "连续需求",
+        "skus": 313,
+        "wape": 0.4932,
+        "mase": 0.8141,
+        "bias": -0.0995
+      },
+      {
+        "method": "Croston-SBA(α选优)",
+        "segment": "间歇需求",
+        "skus": 459,
+        "wape": 1.3351,
+        "mase": 0.8306,
+        "bias": 0.0101
+      },
+      {
+        "method": "指数平滑(α选优)",
+        "segment": "间歇需求",
+        "skus": 459,
+        "wape": 1.3935,
+        "mase": 0.8669,
+        "bias": 0.0781
+      },
+      {
+        "method": "移动平均(4周)",
+        "segment": "间歇需求",
+        "skus": 459,
+        "wape": 1.3974,
+        "mase": 0.8693,
+        "bias": 0.0223
+      },
+      {
+        "method": "TSB(α选优)",
+        "segment": "间歇需求",
+        "skus": 459,
+        "wape": 1.399,
+        "mase": 0.8704,
+        "bias": 0.0606
+      }
+    ]
+  },
+  "inventory": {
+    "service_level": 0.95,
+    "skus": 772,
+    "total_inventory_value": 473098.50833583286,
+    "safety_stock_value": 274180.8562204483,
+    "safety_stock_share": 0.5795428465519886,
+    "a_class_sku_share": 0.06088082901554404,
+    "a_class_value_share": 0.6394534386220206,
+    "median_weeks_cover": 4.141541951227626,
+    "lead_weeks": 2.0,
+    "review_weeks": 1.0
+  },
+  "tradeoff": [
+    {
+      "service_level": 0.9,
+      "safety_stock_value": 213624.04,
+      "total_value": 412541.69
+    },
+    {
+      "service_level": 0.95,
+      "safety_stock_value": 274180.86,
+      "total_value": 473098.51
+    },
+    {
+      "service_level": 0.98,
+      "safety_stock_value": 326703.43,
+      "total_value": 525621.09
+    },
+    {
+      "service_level": 0.99,
+      "safety_stock_value": 387760.31,
+      "total_value": 586677.96
+    }
+  ],
+  "slow_movers": {
+    "count": 0,
+    "revenue_share": 0.0
+  }
+}

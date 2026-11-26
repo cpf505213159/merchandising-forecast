@@ -1,0 +1,277 @@
+{
+  "source": "real",
+  "data": {
+    "rows_raw": 541909,
+    "rows_clean": 524875,
+    "retention": 0.9685666781692129,
+    "missing_customer_share": 0.2518390092879257,
+    "sku_count": 3921,
+    "date_range": [
+      "2010-12-01",
+      "2011-12-09"
+    ],
+    "weeks": 53,
+    "revenue": 10609364.664
+  },
+  "clean_audit": [
+    {
+      "step": "去重",
+      "rows_before": 541909,
+      "rows_after": 536641,
+      "rows_removed": 5268,
+      "reason": "完全重复行"
+    },
+    {
+      "step": "剔除取消单",
+      "rows_before": 536641,
+      "rows_after": 527390,
+      "rows_removed": 9251,
+      "reason": "InvoiceNo 以 C 开头，金额为负"
+    },
+    {
+      "step": "剔除负数量/负单价",
+      "rows_before": 527390,
+      "rows_after": 524878,
+      "rows_removed": 2512,
+      "reason": "退货、手工调整、赠品"
+    },
+    {
+      "step": "剔除极端价格",
+      "rows_before": 524878,
+      "rows_after": 524875,
+      "rows_removed": 3,
+      "reason": "> 5000 多为运费、补录、测试单"
+    }
+  ],
+  "segment": {
+    "sku_count": 3921,
+    "top10pct_revenue_share": 0.6302648435386082,
+    "top20pct_revenue_share": 0.7946275415159015,
+    "bottom50pct_revenue_share": 0.03769561200559135,
+    "intermittent_sku_share": 0.535067584799796,
+    "intermittent_revenue_share": 0.14895306307665246
+  },
+  "grid": [
+    {
+      "abc": "A",
+      "motion": "低频",
+      "sku_count": 30,
+      "revenue": 400078.82,
+      "avg_price": 4.95,
+      "revenue_share": 0.03770996969852105,
+      "sku_share": 0.0076511094108645756
+    },
+    {
+      "abc": "A",
+      "motion": "中频",
+      "sku_count": 113,
+      "revenue": 1351058.25,
+      "avg_price": 2.55,
+      "revenue_share": 0.12734582067712777,
+      "sku_share": 0.028819178780923233
+    },
+    {
+      "abc": "A",
+      "motion": "高频",
+      "sku_count": 380,
+      "revenue": 5670791.73,
+      "avg_price": 2.95,
+      "revenue_share": 0.5345081359341236,
+      "sku_share": 0.09691405253761795
+    },
+    {
+      "abc": "B",
+      "motion": "低频",
+      "sku_count": 83,
+      "revenue": 220364.99,
+      "avg_price": 3.75,
+      "revenue_share": 0.020770799852676266,
+      "sku_share": 0.02116806937005866
+    },
+    {
+      "abc": "B",
+      "motion": "中频",
+      "sku_count": 276,
+      "revenue": 716363.61,
+      "avg_price": 2.015,
+      "revenue_share": 0.06752181989094837,
+      "sku_share": 0.0703902065799541
+    },
+    {
+      "abc": "B",
+      "motion": "高频",
+      "sku_count": 431,
+      "revenue": 1189717.45,
+      "avg_price": 1.69,
+      "revenue_share": 0.11213842559649054,
+      "sku_share": 0.10992093853608774
+    },
+    {
+      "abc": "C",
+      "motion": "低频",
+      "sku_count": 1471,
+      "revenue": 280888.624,
+      "avg_price": 2.51,
+      "revenue_share": 0.026475536744732634,
+      "sku_share": 0.37515939811272636
+    },
+    {
+      "abc": "C",
+      "motion": "中频",
+      "sku_count": 850,
+      "revenue": 506323.93,
+      "avg_price": 1.65,
+      "revenue_share": 0.04772424608214974,
+      "sku_share": 0.21678143330782965
+    },
+    {
+      "abc": "C",
+      "motion": "高频",
+      "sku_count": 287,
+      "revenue": 273777.26,
+      "avg_price": 0.85,
+      "revenue_share": 0.025805245523229946,
+      "sku_share": 0.07319561336393778
+    }
+  ],
+  "forecast": {
+    "skus_modelled": 3079,
+    "weeks": 53,
+    "overall": [
+      {
+        "method": "指数平滑(α选优)",
+        "wape": 0.6094,
+        "mase": 0.8591,
+        "bias": -0.0756,
+        "mae": 31.5677
+      },
+      {
+        "method": "TSB(α选优)",
+        "wape": 0.6186,
+        "mase": 0.8721,
+        "bias": -0.0988,
+        "mae": 32.0429
+      },
+      {
+        "method": "移动平均(4周)",
+        "wape": 0.635,
+        "mase": 0.8952,
+        "bias": -0.0321,
+        "mae": 32.8917
+      },
+      {
+        "method": "Croston-SBA(α选优)",
+        "wape": 0.6508,
+        "mase": 0.9175,
+        "bias": -0.252,
+        "mae": 33.7114
+      }
+    ],
+    "best": "指数平滑(α选优)",
+    "best_wape": 0.6094450071268117,
+    "by_segment": [
+      {
+        "method": "指数平滑(α选优)",
+        "segment": "连续需求",
+        "skus": 1823,
+        "wape": 0.6039,
+        "mase": 0.8467,
+        "bias": -0.0855
+      },
+      {
+        "method": "TSB(α选优)",
+        "segment": "连续需求",
+        "skus": 1823,
+        "wape": 0.6104,
+        "mase": 0.8559,
+        "bias": -0.0905
+      },
+      {
+        "method": "Croston-SBA(α选优)",
+        "segment": "连续需求",
+        "skus": 1823,
+        "wape": 0.6142,
+        "mase": 0.8612,
+        "bias": -0.2176
+      },
+      {
+        "method": "移动平均(4周)",
+        "segment": "连续需求",
+        "skus": 1823,
+        "wape": 0.6245,
+        "mase": 0.8757,
+        "bias": -0.047
+      },
+      {
+        "method": "指数平滑(α选优)",
+        "segment": "间歇需求",
+        "skus": 1256,
+        "wape": 0.6302,
+        "mase": 0.9069,
+        "bias": -0.0388
+      },
+      {
+        "method": "TSB(α选优)",
+        "segment": "间歇需求",
+        "skus": 1256,
+        "wape": 0.6492,
+        "mase": 0.9342,
+        "bias": -0.1296
+      },
+      {
+        "method": "移动平均(4周)",
+        "segment": "间歇需求",
+        "skus": 1256,
+        "wape": 0.674,
+        "mase": 0.97,
+        "bias": 0.0234
+      },
+      {
+        "method": "Croston-SBA(α选优)",
+        "segment": "间歇需求",
+        "skus": 1256,
+        "wape": 0.7875,
+        "mase": 1.1332,
+        "bias": -0.3807
+      }
+    ]
+  },
+  "inventory": {
+    "service_level": 0.95,
+    "skus": 2943,
+    "total_inventory_value": 1109627.8032918905,
+    "safety_stock_value": 762235.449253429,
+    "safety_stock_share": 0.6869289386874897,
+    "a_class_sku_share": 0.17601087325857967,
+    "a_class_value_share": 0.6142113886623993,
+    "median_weeks_cover": 4.024228981325339,
+    "lead_weeks": 2.0,
+    "review_weeks": 1.0
+  },
+  "tradeoff": [
+    {
+      "service_level": 0.9,
+      "safety_stock_value": 593884.71,
+      "total_value": 941277.06
+    },
+    {
+      "service_level": 0.95,
+      "safety_stock_value": 762235.45,
+      "total_value": 1109627.8
+    },
+    {
+      "service_level": 0.98,
+      "safety_stock_value": 908250.64,
+      "total_value": 1255643.0
+    },
+    {
+      "service_level": 0.99,
+      "safety_stock_value": 1077991.57,
+      "total_value": 1425383.92
+    }
+  ],
+  "slow_movers": {
+    "count": 615,
+    "revenue_share": 0.014153085010784014
+  }
+}
